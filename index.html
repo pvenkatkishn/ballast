@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ballast</title>
+<meta name="claude:search" content="A private companion app for getting through anxious and low days. It opens on one question, what do you need right now, with one-tap paths to a breathing guide where a tide rises and falls under a small sailboat, one small doable action, or a talk with Claude. Also holds quick mood and anxiety check-ins with 30-day trends, a CBT thought journal, worry parking and a crisis safety plan. A mood tracker, breathing guide and thought journal in three tabs.">
+<meta name="description" content="A private companion for anxious and low days: one-tap breathing, one small doable thing, a thought journal and a safety plan. Everything stays on your device.">
+<meta property="og:title" content="Ballast">
+<meta property="og:description" content="A private companion for anxious and low days: one-tap breathing, one small doable thing, a thought journal and a safety plan. Everything stays on your device.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#123f46">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23123f46'/%3E%3Cpath d='M12 3v14M12 4.5l6.5 11H12M10 7l-5 8.5h5M3.5 18.5h17l-2 2.5h-13z' fill='none' stroke='%23eef5f3' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#0b181c);--ink:light-dark(#13262b,#e6eeed);--mut:light-dark(#556a6d,#98aeaf);
+--card:light-dark(#f5ece1,#13282e);--field:light-dark(#fffdf9,#0d1f24);--line:light-dark(#e3d6c6,#25434c);
+--sea:light-dark(#1b5f66,#63b8b6);--onsea:light-dark(#fff,#04181b);--deep:light-dark(#123f46,#071a1e);
+--coral:light-dark(#c4472a,#ff8d70);--oncoral:light-dark(#fff,#2a0d05);
+--sky1:light-dark(#f2bd9a,#0a1d26);--sky2:light-dark(#fcebdc,#1d3d48);--sun:light-dark(#fff7e8,#e9efe5);
+--hill1:light-dark(#a7c3be,#1c3b44);--hill2:light-dark(#6f9e9c,#143038);--sea1:light-dark(#24767c,#12464d);--sea2:light-dark(#0f434a,#061b20);
+--hi:light-dark(#9fd8d2,#4a9a98);--hull:light-dark(#26303a,#0a1214);--sail:light-dark(#fffaf2,#d5dfdb);--sail2:light-dark(#e6d6c4,#93a6a3);
+--mood:light-dark(#1b7a80,#6ccbc7);--anx:light-dark(#cf5530,#ff9677)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{line-height:1.08;margin:0 0 .45em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(22px,2.6vw,27px)}h3{font-size:18px}
+p{margin:0 0 .8em}a{color:var(--sea)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mut);max-width:62ch}
+.fine{font-size:14px;color:var(--mut)}
+[hidden]{display:none!important}
+body[data-mode=web] .ai,body:not([data-mode=web]) .web{display:none!important}
+label.ghost{display:inline-flex;align-items:center}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header + nav */
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px max(5vw,16px);background:var(--deep);color:#eef5f3}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;color:inherit;text-decoration:none;margin-right:auto;min-height:44px}
+.brand svg{width:24px;height:24px}
+.hr{display:flex;align-items:center;gap:6px}
+.hr claude-share,.hr claude-comment{--claude-color:#eef5f3;--claude-background:transparent}
+.sos{background:var(--coral);color:var(--oncoral);border:0;border-radius:999px;padding:0 18px;min-height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
+#nav{display:flex;gap:2px}
+#nav a{display:flex;align-items:center;gap:7px;color:#c9dcd9;text-decoration:none;padding:0 13px;min-height:44px;border-radius:999px;font-weight:600}
+#nav a[aria-current]{background:rgba(255,255,255,.14);color:#fff}
+#nav svg,.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(min-width:760px){body{padding-bottom:0}}
+@media(max-width:759px){
+ #nav{position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-around;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+ #nav a{flex-direction:column;gap:1px;font-size:13px;color:var(--mut);padding:6px 2px;border-radius:12px;flex:1}
+ #nav a[aria-current]{color:var(--sea);background:transparent}
+ #nav svg{width:22px;height:22px}}
+
+/* views */
+.view,#hero,.hgrid>.panel{display:none}
+body[data-v=now] #v-now,body[data-v=talk] #v-talk,body[data-v=journal] #v-journal,body[data-v=now] #hero,
+body[data-p=triage] #p-triage,body[data-p=checkin] #p-today,body[data-p=breathe] #p-steady{display:block}
+@media(max-width:880px){body:not([data-p=breathe]) .hgrid>.panel{order:-1}}
+
+/* hero */
+#hero{background:var(--deep);padding-top:14px}
+.hgrid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+#stage{position:relative;border-radius:22px;overflow:hidden;min-height:clamp(270px,52vh,540px);background:var(--sky2)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ov{position:absolute;left:0;top:0;right:0;padding:clamp(18px,3vw,32px);color:var(--ink)}
+#ov h1{font-size:clamp(34px,5.4vw,54px);margin:.1em 0 .25em;max-width:14ch}
+#ovS{font-weight:700;margin:0}#ovSub{max-width:36ch;font-size:17px;margin:0}
+#bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.12)}
+#bar i{display:block;height:100%;width:0;background:var(--sun)}
+.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,2.6vw,28px)}
+@media(max-width:880px){.hgrid{grid-template-columns:minmax(0,1fr)}#stage{min-height:270px}}
+.bob{transform-box:fill-box;transform-origin:50% 100%;animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.wv{animation:drift 16s linear infinite}.wv.b{animation-duration:11s}.wv.c{animation-duration:8s}
+@keyframes drift{to{transform:translateX(-60px)}}
+@media(prefers-reduced-motion:reduce){.bob,.wv{animation:none}}
+
+/* controls */
+.pri,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sea);color:var(--onsea);border:0;border-radius:14px;min-height:48px;padding:0 22px;font-weight:700;cursor:pointer;text-decoration:none}
+.pri:disabled{opacity:.55;cursor:default}
+.ghost{background:transparent;border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:600}
+.ghost:hover,.chip:hover{border-color:var(--sea)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:var(--field);border-radius:999px;min-height:44px;padding:6px 15px;cursor:pointer;text-align:left;font-weight:500}
+.seg{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0 0 14px}
+.seg legend{font-weight:700;padding:0;margin-bottom:6px;float:left;width:100%}
+.seg label{position:relative;display:block}
+.seg input,.pat input,.trap input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;width:100%;height:100%}
+.seg span{display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);font-weight:600}
+.seg input:checked+span{background:var(--sea);color:var(--onsea);border-color:var(--sea)}
+.seg input:focus-visible+span,.pat input:focus-visible+span,.trap input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--sea);height:36px;margin:0;cursor:pointer}
+.sl{margin-bottom:12px}
+.sl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.sl b{font-size:24px;color:var(--sea)}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-top:-2px}
+textarea,.in{width:100%;background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;font-size:16px;resize:vertical}
+textarea:focus,.in:focus{border-color:var(--sea);outline:none}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.row label{font-weight:700}
+.row .in{width:7.5em}
+.inline{display:flex;gap:8px;margin-top:10px}.inline .in{flex:1}
+.res{margin-top:16px;padding:16px;border-radius:16px;background:var(--field)}
+.res p{margin-bottom:10px}
+
+/* layout blocks */
+.cols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(22px,4vw,56px)}
+@media(max-width:880px){.cols{grid-template-columns:minmax(0,1fr)}}
+.grid3{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,2.6vw,28px)}
+.checks{list-style:none;padding:0;margin:14px 0 0}
+.checks li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.checks label{display:flex;align-items:center;gap:12px;flex:1;min-height:52px;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--sea);flex:none}
+.checks input:checked+span{text-decoration:line-through;color:var(--mut)}
+.empty{color:var(--mut);padding:12px 0;list-style:none}
+.x{background:none;border:0;min-width:44px;height:44px;font-size:15px;font-weight:700;color:var(--mut);cursor:pointer;border-radius:10px;padding:0 8px}
+.x:hover{color:var(--coral)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:18px;margin:6px 0 22px}
+.fig b{display:block;font-size:clamp(36px,4.4vw,48px);line-height:1;font-weight:800}
+.fig span{color:var(--mut);font-size:14px}
+.fig .dn{color:var(--sea)}.fig .up{color:var(--coral)}
+.strip{display:grid;grid-template-columns:5.2em repeat(7,minmax(0,1fr));gap:5px;align-items:center;font-size:14px;margin-bottom:12px}
+.strip .c{height:38px;border-radius:9px;display:grid;place-items:center;font-weight:700;background:var(--card)}
+.strip .dl{text-align:center;color:var(--mut);font-size:13px}
+.strip .rl{font-weight:700}
+
+/* steady */
+.pats{display:grid;gap:8px;margin-bottom:14px}
+.pat{position:relative;display:block}
+.pat span{display:block;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);font-size:14px;color:var(--mut)}
+.pat b{display:block;color:var(--ink);font-size:16px}
+.pat input:checked+span{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.gnum{font-size:clamp(64px,9vw,96px);font-weight:800;line-height:1;color:var(--sea)}
+.gnav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.resets{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.resets b{display:block;font-size:17px}
+.calm{background:var(--deep);color:#eef5f3;border-radius:16px;padding:16px;margin-top:16px}
+
+/* talk */
+.tk{max-width:780px;margin:0 auto}
+.tkhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:8px}
+.tkhead h1{margin:0 auto 0 0}
+.tkhead .seg{margin:0}
+#msgs{display:flex;flex-direction:column;gap:10px;padding:10px 0 14px}
+.m{max-width:86%;padding:12px 16px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.u{align-self:flex-end;background:var(--sea);color:var(--onsea);border-bottom-right-radius:6px}
+.m.a{align-self:flex-start;background:var(--card);border-bottom-left-radius:6px}
+#composer{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;padding:10px 0 12px;background:var(--bg)}
+@media(max-width:759px){#composer{bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+#say{flex:1;resize:none;max-height:200px}
+.mic{width:48px;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);cursor:pointer;display:grid;place-items:center;flex:none}
+.mic.on{background:var(--coral);color:var(--oncoral);border-color:var(--coral)}
+.safety{background:color-mix(in srgb,var(--coral) 13%,var(--bg));border:1.5px solid var(--coral);border-radius:16px;padding:16px;margin:8px 0}
+.safety p{margin-bottom:8px}
+.intro{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:8px}
+.note{color:var(--coral);font-weight:600;margin:6px 0}
+
+/* thoughts */
+.step{margin-bottom:16px}
+.step>label,.step>.lb{display:block;font-weight:700;margin-bottom:6px}
+.traps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:6px}
+.trap{position:relative;display:block}
+.trap span{display:block;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);font-size:14px;color:var(--mut);min-height:44px}
+.trap b{display:block;color:var(--ink);font-size:15px}
+.trap input:checked+span{border-color:var(--sea);background:color-mix(in srgb,var(--sea) 12%,var(--field))}
+.ai{white-space:pre-wrap;background:var(--field);border-radius:14px;padding:14px;margin:10px 0;border:1.5px dashed var(--sea)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
+.list li>div{flex:1}
+.list .meta{font-size:14px;color:var(--mut);margin:0}
+.list .bt{font-weight:700;margin:2px 0}
+.wt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.wt .in{width:9em}
+.wnow{background:var(--deep);color:#eef5f3;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+
+/* track */
+.trends{max-width:1240px;margin:0 auto;width:100%}
+.trends summary{cursor:pointer;font-weight:800;font-size:clamp(20px,2.4vw,24px);min-height:44px;display:flex;align-items:center}
+#trkHead{font-size:18px;font-weight:700;margin:14px 0 4px}
+#chartBox{margin:6px 0 24px}
+#chart{width:100%;display:block}
+#chart text{font-size:13px;fill:var(--mut);font-family:inherit}
+#chart .lbl{font-weight:700;font-size:14px}
+.pt{margin-bottom:22px}
+.pr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.tr{height:14px;border-radius:7px;background:var(--card);overflow:hidden}
+.tr i{display:block;height:100%;border-radius:7px}
+.pr b{text-align:right}
+
+/* now */
+.need{display:grid;gap:10px;margin:14px 0 12px}
+.need button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;border:0;border-radius:16px;padding:14px 18px;min-height:68px;cursor:pointer;background:var(--field);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.need button:hover{box-shadow:inset 0 0 0 2px var(--sea)}
+.need b{font-size:19px;font-weight:800;line-height:1.2}
+.need span{color:var(--mut);font-size:15px}
+.need .hot{background:var(--sea);color:var(--onsea);box-shadow:none}
+.need .hot span{color:inherit;opacity:.88}
+.need .hot:hover{box-shadow:inset 0 0 0 2px var(--onsea)}
+#stStop{position:absolute;right:clamp(12px,2vw,20px);bottom:clamp(16px,2.4vw,24px);border:0;border-radius:999px;min-height:44px;padding:0 20px;font-weight:700;cursor:pointer;background:var(--bg);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.stack{display:flex;flex-direction:column;gap:clamp(28px,4vw,56px)}
+body[data-p=breathe] #blkCalm{order:-1}
+.sec{max-width:1240px;margin:0 auto 14px}
+.more{margin-top:8px}.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tog{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer;margin:6px 0}
+.tog input{width:22px;height:22px;accent-color:var(--sea);margin:0;flex:none}
+.pv{display:grid;gap:10px;margin:0 0 14px}
+.pv div{background:var(--card);border-radius:14px;padding:12px 16px}
+.pv h3{font-size:15px;color:var(--mut);margin:0 0 4px}
+.pv p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pv a{font-weight:800;color:var(--sea)}
+
+/* dialog */
+dialog{border:0;border-radius:22px;padding:0;width:min(660px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(4,18,22,.6)}
+.dlg{padding:clamp(18px,3vw,30px)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.dh h2{margin:0}
+.urgent{background:var(--coral);color:var(--oncoral);border-radius:14px;padding:14px 16px;font-weight:600}
+.lines{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.lines li{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:10px 16px;background:var(--card);border-radius:14px}
+.lines a{font-weight:800;font-size:20px;text-decoration:none;color:var(--sea)}
+.plan .step textarea{min-height:64px}
+.foot{border-top:1px solid var(--line)}
+.foot p{max-width:80ch}
+#status{font-weight:600}
+</style>
+</head>
+<body data-v="now" data-p="triage">
+
+<header id="top">
+  <a class="brand" href="#now"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v14M12 4.5l6.5 11H12M10 7l-5 8.5h5M3.5 18.5h17l-2 2.5h-13z"/></svg>Ballast</a>
+  <nav id="nav" aria-label="Sections">
+    <a href="#now" data-v="now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 6v2.5M5.2 9.7l1.7 1.6M18.8 9.7l-1.7 1.6"/></svg>Now</a>
+    <a href="#talk" data-v="talk" class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Talk</a>
+    <a href="#journal" data-v="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11.5a.5.5 0 0 1 .5.5v17a.5.5 0 0 1-.5.5H6zM6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2M9.5 8h5M9.5 12h5"/></svg>Journal</a>
+  </nav>
+  <div class="hr">
+    <claude-comment></claude-comment><claude-share></claude-share>
+    <button id="sos" class="sos" type="button">Help now</button>
+  </div>
+</header>
+
+<section id="hero" class="band">
+  <div class="hgrid">
+    <div id="stage">
+      <svg id="scene" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+          <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient>
+        </defs>
+        <rect width="600" height="400" fill="url(#gSky)"/>
+        <ellipse cx="150" cy="150" rx="120" ry="9" style="fill:var(--sky2)" opacity=".7"/>
+        <ellipse cx="520" cy="96" rx="90" ry="7" style="fill:var(--sky2)" opacity=".55"/>
+        <circle cx="440" cy="168" r="62" style="fill:var(--sun)" opacity=".28"/>
+        <circle cx="440" cy="168" r="34" style="fill:var(--sun)"/>
+        <path d="M282 118q6-6 12 0q6-6 12 0M318 104q5-5 10 0q5-5 10 0" style="stroke:var(--hull)" fill="none" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+        <path d="M0 222C60 196 128 186 188 202C236 214 266 208 312 218L312 260L0 260Z" style="fill:var(--hill1)"/>
+        <path d="M150 196C176 192 196 198 214 206C236 214 266 208 312 218L312 260L190 260Z" style="fill:var(--hill2)" opacity=".28"/>
+        <path d="M372 244C430 222 498 214 600 228L600 270L372 270Z" style="fill:var(--hill2)"/>
+        <path d="M520 216C560 216 586 220 600 228L600 270L540 270Z" style="fill:var(--sea2)" opacity=".25"/>
+        <path d="M544 218L548 190L556 190L560 218Z" style="fill:var(--sail)"/>
+        <path d="M546 203L558 203L559 210L545 210Z" style="fill:var(--coral)"/>
+        <rect x="547" y="183" width="10" height="7" style="fill:var(--sun)"/>
+        <path d="M545 183L552 176L559 183Z" style="fill:var(--hull)"/>
+        <g id="water">
+          <rect x="-20" y="236" width="640" height="240" fill="url(#gSea)"/>
+          <path d="M-20 236H620" style="stroke:var(--hi)" stroke-width="1.5" opacity=".7"/>
+          <path d="M410 248h60M420 258h40M428 270h24M434 284h12" style="stroke:var(--sun)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <path id="w1" class="wv" style="stroke:var(--hi)" fill="none" stroke-width="1.4" opacity=".35"/>
+          <path id="w2" class="wv b" style="stroke:var(--hi)" fill="none" stroke-width="2" opacity=".45"/>
+          <path id="w3" class="wv c" style="stroke:var(--hi)" fill="none" stroke-width="2.6" opacity=".55"/>
+          <ellipse cx="214" cy="292" rx="56" ry="6" style="fill:var(--sea2)" opacity=".7"/>
+          <g class="bob">
+            <path d="M216 184Q248 222 256 270L216 270Z" style="fill:var(--sail)"/>
+            <path d="M216 232Q238 248 245 270L216 270Z" style="fill:var(--sail2)" opacity=".7"/>
+            <path d="M209 194L209 270L174 270Q188 230 209 194Z" style="fill:var(--sail2)"/>
+            <path d="M212.5 176V272" style="stroke:var(--hull)" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M164 272L266 272Q259 289 237 292L188 292Q171 288 164 272Z" style="fill:var(--hull)"/>
+            <path d="M167 273H263" style="stroke:var(--sail2)" stroke-width="2"/>
+          </g>
+        </g>
+      </svg>
+      <div id="ov"><p id="ovS">&nbsp;</p><h1 id="ovB">Hello.</h1><p id="ovSub">&nbsp;</p></div>
+      <div id="bar"><i></i></div>
+      <button id="stStop" type="button" hidden>Stop</button>
+    </div>
+
+    <div id="p-triage" class="panel">
+      <h2>What do you need right now?</h2>
+      <div class="need" id="need">
+        <button type="button" class="hot" data-go="panic"><b>I’m anxious or panicking</b><span>Start breathing now. No setup.</span></button>
+        <button type="button" data-go="low"><b>I’m low and stuck</b><span>Pick one small thing you can do in five minutes</span></button>
+        <button type="button" data-go="talk" class="ai"><b>I need to talk</b><span>Vent, or think it through with Claude</span></button>
+        <button type="button" data-go="loop" class="web"><b>My thoughts are looping</b><span>Park the worry, or check the thought</span></button>
+      </div>
+      <button class="ghost" type="button" data-go="checkin">Or just log how I’m doing</button>
+    </div>
+
+    <form id="p-today" class="panel" autocomplete="off">
+      <div class="dh"><h2>How is it right now?</h2><button class="ghost" type="button" data-back>Back</button></div>
+      <div class="sl"><label for="mood">Mood <b id="moodV">5</b></label><input type="range" id="mood" min="0" max="10" value="5"><div class="ends"><span>Heavy</span><span>Good</span></div></div>
+      <div class="sl"><label for="anx">Anxiety <b id="anxV">5</b></label><input type="range" id="anx" min="0" max="10" value="5"><div class="ends"><span>Calm</span><span>Panicky</span></div></div>
+      <fieldset class="seg"><legend>Energy</legend>
+        <label><input type="radio" name="en" value="0"><span>Empty</span></label>
+        <label><input type="radio" name="en" value="1"><span>Low</span></label>
+        <label><input type="radio" name="en" value="2"><span>Some</span></label>
+        <label><input type="radio" name="en" value="3"><span>Good</span></label>
+      </fieldset>
+      <div class="row"><label for="sleep">Sleep last night</label><input id="sleep" class="in" type="number" min="0" max="16" step="0.5" inputmode="decimal" placeholder="hours"></div>
+      <label for="note" class="vh">Note</label>
+      <textarea id="note" rows="2" placeholder="What's going on? Optional."></textarea>
+      <p style="margin:12px 0 0"><button class="pri" type="submit" id="ciBtn">Log check-in</button></p>
+      <div id="ciRes" class="res" hidden></div>
+    </form>
+
+    <div id="p-steady" class="panel">
+      <div class="dh"><h2>Breathe with the tide</h2><button class="ghost" type="button" data-back>Back</button></div>
+      <p id="patNow" class="fine"></p>
+      <p style="margin:0 0 6px"><button id="go" class="pri" type="button">Start</button></p>
+      <label class="tog"><input type="checkbox" id="sea"><span>Sound of waves, in time with your breath</span></label>
+      <details class="more" id="patMore"><summary>Change pattern or length</summary>
+      <div class="pats" role="radiogroup" aria-label="Breathing pattern">
+        <label class="pat"><input type="radio" name="pat" value="sigh" checked><span><b>Cyclic sigh</b>Two breaths in through the nose, one long breath out.</span></label>
+        <label class="pat"><input type="radio" name="pat" value="box"><span><b>Box</b>In 4, hold 4, out 4, hold 4. Something to count when your head is loud.</span></label>
+        <label class="pat"><input type="radio" name="pat" value="slow"><span><b>Long exhale</b>In 4, out 6. A longer out-breath slows your heart more.</span></label>
+      </div>
+      <fieldset class="seg"><legend>Length</legend>
+        <label><input type="radio" name="len" value="1"><span>1 min</span></label>
+        <label><input type="radio" name="len" value="3" checked><span>3 min</span></label>
+        <label><input type="radio" name="len" value="5"><span>5 min</span></label>
+      </fieldset>
+      </details>
+      <p class="fine" style="margin-top:14px">If breathing isn’t touching it, there are faster resets just below. If this is new chest pain, or you’re not sure it’s panic, call emergency services.</p>
+    </div>
+  </div>
+</section>
+
+<main>
+<!-- NOW -->
+<section id="v-now" class="view band">
+ <div class="stack">
+  <div class="cols" id="blkDay">
+    <div id="smalls">
+      <h2>One small thing</h2>
+      <p class="lede">On heavy days, action comes before motivation, not after it. Pick something you can do in five minutes. Doing it counts; doing it well doesn't matter.</p>
+      <fieldset class="seg" id="smE"><legend>Energy right now</legend>
+        <label><input type="radio" name="se" value="0"><span>Empty</span></label>
+        <label><input type="radio" name="se" value="1"><span>Low</span></label>
+        <label><input type="radio" name="se" value="2" checked><span>Some</span></label>
+        <label><input type="radio" name="se" value="3"><span>Good</span></label>
+      </fieldset>
+      <div id="sugs" class="chips"></div>
+      <ul id="todayList" class="checks"></ul>
+      <form id="smForm" class="inline"><label for="smIn" class="vh">Add your own small thing</label><input id="smIn" class="in" placeholder="Or add your own"><button class="ghost" type="submit">Add</button></form>
+    </div>
+    <aside>
+      <h2>This week</h2>
+      <div class="figs" id="figs"></div>
+      <div class="strip" id="strip"></div>
+      <a href="#trends">See 30-day trends</a>
+    </aside>
+  </div>
+
+  <details id="trends" class="card trends">
+    <summary>30-day trends</summary>
+    <p id="trkHead"></p>
+    <p id="trkSub" class="lede"></p>
+    <div class="figs" id="trkFigs"></div>
+    <div id="chartBox"><svg id="chart" height="250" role="img" aria-label="Mood and anxiety over the last 30 days"></svg></div>
+    <h3>What moves with what</h3>
+    <div id="patterns"></div>
+  </details>
+
+  <div id="blkCalm">
+  <div class="sec"><h2>More ways to settle</h2></div>
+  <div class="grid3">
+    <div class="card" id="ground">
+      <h2>5-4-3-2-1</h2>
+      <p class="fine">Pulls your attention out of the forecast and back into the room.</p>
+      <div class="gnum" id="gN">5</div>
+      <h3 id="gT">things you can see</h3>
+      <p id="gH" class="fine">Small details count.</p>
+      <label for="gIn" class="vh">Name them (optional)</label>
+      <textarea id="gIn" rows="2" placeholder="Name them, if it helps. Optional."></textarea>
+      <div class="gnav"><button class="ghost" type="button" id="gBack">Back</button><button class="pri" type="button" id="gNext">Next</button></div>
+    </div>
+    <div class="card">
+      <h2>Fast resets</h2>
+      <p class="fine">For when breathing alone isn't touching it. These work on the body directly.</p>
+      <ul class="resets">
+        <li><b>Cold water</b>Hold your breath and put your face in a bowl of cold water, or press a cold wet cloth or ice pack over your eyes and cheeks, for about 30 seconds. It triggers the dive reflex, which slows your heart. Check with a doctor first if you have a heart condition or an eating disorder.</li>
+        <li><b>Burn it off</b>Sixty seconds of something hard: stairs, jumping jacks, fast walking. Adrenaline is fuel for running; give it somewhere to go.</li>
+        <li><b>Tense, then drop</b>On a breath in, clench your fists, shoulders and jaw for five seconds. On the breath out, let everything go at once. Three rounds.</li>
+        <li><b>Name it</b>Say it plainly, out loud if you can: "This is panic. It peaks and it passes." Putting a feeling into words tends to turn its volume down.</li>
+      </ul>
+      <div class="calm"><b>Panic feels like danger but isn't.</b> The adrenaline surge peaks within minutes and then falls, whether or not you fight it. You don't have to make it stop. You have to let it pass.</div>
+    </div>
+    <div class="card">
+      <h2>What helps me</h2>
+      <p class="fine">Your own list. Things that have worked before are easy to forget when you most need them.</p>
+      <ul id="helps" class="checks"></ul>
+      <form id="hForm" class="inline"><label for="hIn" class="vh">Add something that helps</label><input id="hIn" class="in" placeholder="e.g. a hot shower, calling my sister"><button class="ghost" type="submit">Add</button></form>
+    </div>
+  </div>
+  </div>
+ </div>
+</section>
+
+<!-- TALK -->
+<section id="v-talk" class="view band">
+  <div class="tk">
+    <div class="tkhead">
+      <h1>Talk</h1>
+      <fieldset class="seg" id="modeSeg"><legend class="vh">How should it respond</legend>
+        <label><input type="radio" name="md" value="listen" checked><span>Just listen</span></label>
+        <label><input type="radio" name="md" value="think"><span>Help me think</span></label>
+      </fieldset>
+      <button id="newChat" class="ghost" type="button">New conversation</button>
+    </div>
+    <div id="safety" class="safety" hidden>
+      <p><b>If you're thinking about ending your life or hurting yourself, please reach a person now.</b></p>
+      <p>988 (US and Canada, call or text) · Samaritans 116 123 (UK and Ireland) · Tele-MANAS 14416 (India) · Lifeline 13 11 14 (Australia) · findahelpline.com elsewhere.</p>
+      <button class="sos" type="button" data-help>Crisis lines and your safety plan</button>
+    </div>
+    <div id="starters">
+      <div class="intro"><p style="margin:0">What's going on? Vent, think out loud, or ask for help with something specific. Pick <b>Just listen</b> if you don't want advice.</p></div>
+      <div class="chips">
+        <button class="chip" type="button">My chest is tight and I don't know why</button>
+        <button class="chip" type="button">I can't make myself get up</button>
+        <button class="chip" type="button">I keep replaying something I said</button>
+        <button class="chip" type="button">Everything feels pointless today</button>
+        <button class="chip" type="button">I just need to vent</button>
+      </div>
+    </div>
+    <div id="msgs" aria-live="polite"></div>
+    <p id="tkErr" class="note" hidden></p>
+    <p><button id="retry" class="ghost" type="button" hidden>Try again</button></p>
+    <form id="composer">
+      <label for="say" class="vh">Message</label>
+      <textarea id="say" rows="1" placeholder="Say what's on your mind"></textarea>
+      <button type="button" id="mic" class="mic" hidden aria-label="Speak instead of typing"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+      <button id="sendB" class="pri" type="submit">Send</button>
+    </form>
+    <p class="fine">This is Claude, an AI. It can listen and help you think, but it isn't a therapist and it can get things wrong.</p>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section id="v-journal" class="view band">
+  <div class="cols">
+    <form id="tr" class="card" autocomplete="off">
+      <h1>Check a thought</h1>
+      <p class="lede">Anxious and low thoughts arrive feeling like facts. This slows one down long enough to look at it.</p>
+      <div class="step"><label for="tr-sit">What happened?</label><textarea id="tr-sit" rows="2" placeholder="Where were you, what set it off"></textarea></div>
+      <div class="step"><label for="tr-th">The thought, word for word</label><textarea id="tr-th" rows="2" placeholder="e.g. They didn't reply because they're sick of me"></textarea></div>
+      <div class="step sl"><label for="tr-b1">How much do you believe it? <b id="b1V">70%</b></label><input type="range" id="tr-b1" min="0" max="100" step="5" value="70"></div>
+      <div class="step"><label for="tr-feel">What are you feeling?</label><input id="tr-feel" class="in" placeholder="e.g. dread, shame, tight chest"></div>
+      <div class="step"><span class="lb">Any thinking traps?</span>
+        <div class="traps" id="traps">
+          <label class="trap"><input type="checkbox" value="Catastrophising"><span><b>Catastrophising</b>Worst case as the likely case</span></label>
+          <label class="trap"><input type="checkbox" value="Fortune telling"><span><b>Fortune telling</b>Predicting it will go badly</span></label>
+          <label class="trap"><input type="checkbox" value="Mind reading"><span><b>Mind reading</b>Assuming what others think</span></label>
+          <label class="trap"><input type="checkbox" value="All-or-nothing"><span><b>All-or-nothing</b>No middle ground</span></label>
+          <label class="trap"><input type="checkbox" value="Overgeneralising"><span><b>Overgeneralising</b>"Always", "never", "everyone"</span></label>
+          <label class="trap"><input type="checkbox" value="Emotional reasoning"><span><b>Emotional reasoning</b>I feel it, so it's true</span></label>
+          <label class="trap"><input type="checkbox" value="Labelling"><span><b>Labelling</b>"I'm useless", "I'm a failure"</span></label>
+          <label class="trap"><input type="checkbox" value="Should statements"><span><b>Shoulds</b>Rules you'd never apply to a friend</span></label>
+          <label class="trap"><input type="checkbox" value="Discounting the good"><span><b>Discounting the good</b>It doesn't count because…</span></label>
+        </div></div>
+      <div class="step"><label for="tr-for">Evidence it's true</label><textarea id="tr-for" rows="2"></textarea></div>
+      <div class="step"><label for="tr-ag">Evidence it isn't, or isn't the whole story</label><textarea id="tr-ag" rows="2" placeholder="What would you tell a friend who thought this?"></textarea></div>
+      <div class="step"><label for="tr-bal">A more balanced version you could actually believe</label><textarea id="tr-bal" rows="2" placeholder="Not a positive affirmation. Just more accurate."></textarea>
+        <div id="aiBox" hidden><div class="ai" id="aiOut"></div><button class="ghost" type="button" id="aiUse">Use this as a starting point</button></div></div>
+      <div class="step sl"><label for="tr-b2">Now, how much do you believe the original thought? <b id="b2V">50%</b></label><input type="range" id="tr-b2" min="0" max="100" step="5" value="50"></div>
+      <p id="trMsg" class="note" hidden></p>
+      <div class="btns"><button class="pri" type="submit">Save</button><button class="ghost ai" type="button" id="aiBtn">Get a second angle from Claude</button><button class="ghost" type="button" id="trClear">Clear</button></div>
+    </form>
+    <div>
+      <div class="card" style="margin-bottom:28px">
+        <h2>Worry parking</h2>
+        <p class="fine">Not suppressing it, scheduling it. Write it down, then come back at your worry time. Parked worries are often smaller by the time you get to them.</p>
+        <div class="wt"><label for="wt"><b>My worry time</b></label><input type="time" id="wt" class="in" value="18:00"></div>
+        <div id="wNow" class="wnow" hidden></div>
+        <form id="wForm" class="inline"><label for="wIn" class="vh">The worry</label><input id="wIn" class="in" placeholder="What's the worry?"><button class="pri" type="submit">Park it</button></form>
+        <ul id="worries" class="list"></ul>
+      </div>
+      <h2>Past thoughts</h2>
+      <ul id="trList" class="list"></ul>
+      <h2 style="margin-top:28px">Check-ins</h2>
+      <ul id="hist" class="list"></ul>
+      <div class="btns" style="margin-top:18px">
+        <button class="ghost ai" type="button" id="copyAll">Copy all my data</button>
+        <button class="ghost web" type="button" id="dlAll">Download a backup</button>
+        <label class="ghost web" for="restore">Restore from a backup</label><input type="file" id="restore" class="vh" accept="application/json,.json">
+      </div>
+      <p id="bkMsg" class="fine web" hidden></p>
+      <p class="fine web">Your journal lives only in this browser. Clearing your browsing data, or switching phones, deletes it, so download a backup now and then.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p id="status">Opening your journal…</p>
+    <p class="fine">Ballast isn't treatment. For moderate to severe anxiety and depression, therapy (CBT has the strongest evidence) and medication help most people; this is for the hours in between. <span class="ai">Talk and the second angle send what you write there to Claude so it can reply.</span><span class="web">Nothing you write leaves this device.</span></p>
+  </div>
+</footer>
+
+<dialog id="help" aria-labelledby="helpT">
+  <div class="dlg">
+    <div class="dh"><h2 id="helpT">Help now</h2><button class="ghost" type="button" id="helpX">Close</button></div>
+    <p class="urgent">If you're in immediate danger, or might act on thoughts of ending your life, call your emergency number now: 911 (US, Canada), 999 (UK), 112 (EU, India), 000 (Australia).</p>
+    <ul class="lines">
+      <li><span><b>US and Canada</b> · 988 Lifeline, call or text</span><a href="tel:988">988</a></li>
+      <li><span><b>UK and Ireland</b> · Samaritans</span><a href="tel:116123">116 123</a></li>
+      <li><span><b>India</b> · Tele-MANAS</span><a href="tel:14416">14416</a></li>
+      <li><span><b>Australia</b> · Lifeline</span><a href="tel:131114">13 11 14</a></li>
+      <li><span><b>Anywhere else</b> · free, confidential lines by country</span><a href="https://findahelpline.com">findahelpline.com</a></li>
+    </ul>
+    <div class="dh"><h2>My safety plan</h2><button class="ghost" type="button" id="planEdit" hidden>Edit</button><button class="ghost" type="button" id="planDone" hidden>Done</button></div>
+    <div id="planView" class="pv" hidden></div>
+    <div id="planBox">
+    <p class="fine">Fill this in on a calmer day; it's for a worse one. It saves as you type.</p>
+    <div class="plan" id="plan">
+      <div class="step"><label for="pl-warn">1. Warning signs that a bad stretch is starting</label><textarea id="pl-warn" data-k="warn" placeholder="Thoughts, moods, things you stop doing"></textarea></div>
+      <div class="step"><label for="pl-alone">2. Things I can do on my own to get through it</label><textarea id="pl-alone" data-k="alone"></textarea></div>
+      <div class="step"><label for="pl-distract">3. People and places that take my mind off it</label><textarea id="pl-distract" data-k="distract"></textarea></div>
+      <div class="step"><label for="pl-people">4. People I can ask for help, and their numbers</label><textarea id="pl-people" data-k="people"></textarea></div>
+      <div class="step"><label for="pl-pros">5. Professionals I can contact</label><textarea id="pl-pros" data-k="pros" placeholder="Therapist, doctor, local crisis team"></textarea></div>
+      <div class="step"><label for="pl-safe">6. Making my surroundings safer</label><textarea id="pl-safe" data-k="safe"></textarea></div>
+      <div class="step"><label for="pl-reason">7. Reasons to keep going</label><textarea id="pl-reason" data-k="reason"></textarea></div>
+    </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const WEB=!(window.claude&&window.claude.use);if(WEB)document.body.dataset.mode='web';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dk=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const today=()=>dk(Date.now());
+const fromDk=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(k,n)=>{const d=fromDk(k);d.setDate(d.getDate()+n);return dk(d)};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const f1=n=>n==null?'–':String(Math.round(n*10)/10);
+const when=t=>new Date(t).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);if(m<2)return'just now';if(m<60)return m+' min ago';const h=Math.round(m/60);if(h<24)return h+' h ago';const d=Math.round(h/24);return d===1?'yesterday':d+' days ago'};
+const ENERGY=['Empty','Low','Some','Good'];
+const CRISIS=/suicid|kill (my ?self|me)|end (it all|my life|things)|want(ed)? to die|wish i (was|were) dead|don'?t want to (be alive|live|exist|wake up)|self[- ]?harm|hurt(ing)? myself|cut(ting)? myself|no reason to live|better off without me|overdose/i;
+const SMALL=[
+ ['Drink a glass of water','Open a curtain or window','Sit up with your feet on the floor','Eat something, anything','Wash your face'],
+ ['Step outside for two minutes','Have a shower','Reply to one message','Put on one song you used to love','Clear one small surface'],
+ ['Walk around the block','Text someone "hey, thinking of you"','Make a proper meal','Ten minutes on something you\'ve been avoiding','Ten minutes of daylight'],
+ ['Plan one thing to look forward to this week','Call someone instead of texting','Move for twenty minutes','Make something with your hands','Book the appointment you\'ve been putting off']];
+
+/* ---------- storage ---------- */
+const LS='ballast.v1',LSD='ballast.draft',LSP='ballast.prefs';
+const S={checkins:[],thoughts:[],smalls:[],worries:[],helps:[],profile:{},chat:[]};
+const LISTS=['checkins','thoughts','smalls','worries','helps'];
+let db=null,uid=null,mode='pending';
+try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o)for(const k in S)if(o[k])S[k]=o[k]}catch(e){}
+let pref={mode:'listen',pat:'sigh',len:'3',sea:false};
+try{Object.assign(pref,JSON.parse(localStorage.getItem(LSP)||'{}'))}catch(e){}
+const savePref=()=>{try{localStorage.setItem(LSP,JSON.stringify(pref))}catch(e){}};
+const lsSave=()=>{if(mode!=='local')return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const P=(...a)=>['data/users',uid,...a].join('/');
+let q=Promise.resolve();
+const cloud=f=>{if(mode!=='cloud')return;q=q.then(f).catch(e=>{console.warn(e);setStatus('Couldn’t reach your account just now, so the last change may not have saved.')})};
+let readyRes;const ready=new Promise(r=>readyRes=r);
+async function put(list,item){await ready;const a=S[list],i=a.findIndex(x=>x.id===item.id);if(i>=0)a[i]=item;else a.push(item);lsSave();cloud(()=>db.doc(P('lists',list,item.id)).set(item))}
+async function del(list,id){await ready;S[list]=S[list].filter(x=>x.id!==id);lsSave();cloud(()=>db.doc(P('lists',list,id)).delete())}
+async function saveDoc(name){await ready;lsSave();const v=name==='chat'?{m:S.chat}:S.profile;cloud(()=>db.doc(P(name)).set(v))}
+function setStatus(t){$('#status').textContent=t}
+
+async function loadCloud(){
+  try{
+    if(!window.claude||!window.claude.use)return null;
+    const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    if(!d||!u)return null;
+    const id=await u.id();if(!id)return null;
+    const base='data/users/'+id;
+    const snaps=await Promise.all(LISTS.map(l=>d.collection(base+'/lists/'+l).get()));
+    const [p,c]=await Promise.all([d.doc(base+'/profile').get(),d.doc(base+'/chat').get()]);
+    const out={d,id,lists:{},profile:p.exists?{...p.data()}:{},chat:c.exists?[...(c.data().m||[])]:[]};
+    LISTS.forEach((l,i)=>out.lists[l]=snaps[i].docs.map(s=>({...s.data()})));
+    return out;
+  }catch(e){console.warn(e);return null}
+}
+Promise.race([loadCloud(),new Promise(r=>setTimeout(()=>r(null),10000))]).then(res=>{
+  if(res){
+    const local={};LISTS.forEach(l=>local[l]=S[l]);const lp=S.profile,lc=S.chat;
+    db=res.d;uid=res.id;mode='cloud';
+    LISTS.forEach(l=>S[l]=res.lists[l]);S.profile=res.profile;S.chat=res.chat;
+    let moved=false;
+    for(const l of LISTS)for(const it of local[l]||[])if(!S[l].some(x=>x.id===it.id)){S[l].push(it);moved=true;cloud(()=>db.doc(P('lists',l,it.id)).set(it))}
+    if(lp&&lp.plan&&!S.profile.plan){S.profile={...S.profile,plan:lp.plan};moved=true;cloud(()=>db.doc(P('profile')).set(S.profile))}
+    if(lc&&lc.length&&!S.chat.length){S.chat=lc;moved=true;cloud(()=>db.doc(P('chat')).set({m:S.chat}))}
+    try{localStorage.removeItem(LS)}catch(e){}
+    setStatus('Saved privately to your Claude account.');
+  }else{
+    mode='local';
+    setStatus(WEB?'Saved only in this browser, on this device.':'Saving in this browser only. Open Ballast from Claude to keep it across devices.');
+  }
+  readyRes();renderAll();
+});
+const sampleP=window.claude&&window.claude.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null);
+const getSample=()=>Promise.race([sampleP,new Promise(r=>setTimeout(()=>r(null),15000))]);
+
+/* ---------- views ---------- */
+const VIEWS=WEB?['now','journal']:['now','talk','journal'],OLD={today:'now',steady:'now',track:'trends',thoughts:'journal',radio:'now'};
+function show(){
+  const raw=location.hash.slice(1),h=OLD[raw]||raw;let v=VIEWS.includes(h)?h:'now';
+  const el=h&&!VIEWS.includes(h)?document.getElementById(h):null,sec=el&&el.closest('.view');if(sec)v=sec.id.slice(2);
+  if(v!=='now'&&run)stopBreath();
+  if(raw==='steady')setPanel('breathe');
+  if(el&&el.tagName==='DETAILS')el.open=true;
+  document.body.dataset.v=v;
+  $$('#nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  renderStage();
+  if(v==='now'&&$('#trends').open)drawChart();
+  if(v==='talk')toBottom();
+  if(el)el.scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+
+/* ---------- aggregates ---------- */
+function agg(n){
+  const td=today(),out=[];
+  for(let i=n-1;i>=0;i--){
+    const day=addDays(td,-i),cs=S.checkins.filter(c=>c.day===day),sl=cs.map(c=>c.sleep).filter(v=>v!=null);
+    out.push({day,n:cs.length,mood:avg(cs.map(c=>c.mood)),anx:avg(cs.map(c=>c.anx)),sleep:sl.length?avg(sl):null,wins:S.smalls.filter(s=>s.day===day&&s.done).length});
+  }
+  return out;
+}
+const lastCheck=()=>S.checkins.reduce((a,c)=>!a||c.t>a.t?c:a,null);
+
+/* ---------- stage ---------- */
+function greet(){const h=new Date().getHours();return h<5?'Up late.':h<12?'Morning.':h<17?'Afternoon.':h<22?'Evening.':'Night.'}
+function renderStage(){
+  if(run)return;
+  if(document.body.dataset.p==='breathe'){
+    $('#ovS').textContent='Steady';$('#ovB').textContent='Breathe with the tide.';
+    $('#ovSub').textContent='Press Start. The water rises as you breathe in and falls as you breathe out.';
+  }else{
+    const c=lastCheck();
+    $('#ovS').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+    $('#ovB').textContent=greet();
+    $('#ovSub').textContent=c?`Last check-in ${ago(c.t)}: mood ${c.mood}, anxiety ${c.anx}.`:'Nothing logged yet. A check-in takes about twenty seconds.';
+  }
+}
+
+/* ---------- today ---------- */
+let smE=2;
+function renderToday(){
+  const td=today(),list=S.smalls.filter(x=>x.day===td).sort((a,b)=>a.t-b.t),have=new Set(list.map(x=>x.text));
+  $('#sugs').innerHTML=SMALL[smE].filter(s=>!have.has(s)).map(s=>`<button type="button" class="chip" data-s="${esc(s)}">+ ${esc(s)}</button>`).join('');
+  $('#todayList').innerHTML=list.length?list.map(x=>`<li><label><input type="checkbox" data-id="${esc(x.id)}"${x.done?' checked':''}><span>${esc(x.text)}</span></label><button class="x" type="button" data-del="${esc(x.id)}" aria-label="Remove">✕</button></li>`).join(''):'<li class="empty">Nothing picked yet. Tap one above, or add your own.</li>';
+  const w=agg(14),cur=w.slice(7),prev=w.slice(0,7);
+  const wins=cur.reduce((s,d)=>s+d.wins,0),n=cur.reduce((s,d)=>s+d.n,0);
+  const a1=avg(cur.map(d=>d.anx).filter(v=>v!=null)),a0=avg(prev.map(d=>d.anx).filter(v=>v!=null));
+  let delta='';if(a1!=null&&a0!=null&&Math.abs(a1-a0)>=.3)delta=`<span class="${a1<a0?'dn':'up'}">${a1<a0?'down':'up'} from ${f1(a0)}</span>`;
+  $('#figs').innerHTML=`<div class="fig"><b>${wins}</b><span>small things done</span></div><div class="fig"><b>${n}</b><span>check-ins</span></div><div class="fig"><b>${f1(a1)}</b><span>average anxiety ${delta}</span></div>`;
+  const cell=(v,col)=>{if(v==null)return'<span class="c" style="color:var(--mut)">·</span>';const p=Math.round(14+v*8.6);return`<span class="c" style="background:color-mix(in srgb,var(${col}) ${p}%,var(--card))${p>58?';color:var(--bg)':''}">${Math.round(v)}</span>`};
+  const days=cur;
+  $('#strip').innerHTML='<span></span>'+days.map(d=>`<span class="dl">${esc(fromDk(d.day).toLocaleDateString(undefined,{weekday:'short'}))}</span>`).join('')
+    +'<span class="rl">Mood</span>'+days.map(d=>cell(d.mood,'--mood')).join('')
+    +'<span class="rl">Anxiety</span>'+days.map(d=>cell(d.anx,'--anx')).join('');
+}
+function respond(c){
+  let msg,act,go;
+  if(c.anx>=7){msg='That’s high. Body first, thinking later: a couple of minutes of slow breathing or cold water usually takes the edge off faster than arguing with the thoughts.';act='Breathe now';go='panic'}
+  else if(c.mood<=3){msg='Heavy. Don’t aim to feel better yet; aim for one small thing. Mood tends to follow action rather than lead it.';act='Pick one small thing';go='low'}
+  else if(c.anx>=5||c.mood<=5){msg='Logged. If something specific is driving it, saying it out loud can help.';act='Talk it through';go='talk';if(WEB){msg='Logged. If something specific is driving it, writing the thought down and checking it can help.';act='Check a thought';go='loop'}}
+  else{msg='Logged. Days like this are worth studying. What was different? Add it to What helps so you can find it on a worse day.';act='Add to What helps';go='helps'}
+  const r=$('#ciRes');r.innerHTML=`<p>${esc(msg)}</p><button class="btn" type="button" data-go="${go}">${esc(act)}</button>`;r.hidden=false;
+}
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+function setPanel(p){
+  if(p!=='breathe'&&run)stopBreath();
+  document.body.dataset.p=p;
+  patNow();renderStage();
+}
+function go(k){
+  if(k==='panic'){setPanel('breathe');if(!run)startBreath()}
+  else if(k==='low'){$('#smalls').scrollIntoView({block:'start',behavior:smooth()})}
+  else if(k==='talk')location.hash='#talk';
+  else if(k==='loop'){if(location.hash!=='#journal')location.hash='#journal';else window.scrollTo(0,0)}
+  else if(k==='checkin'){setPanel('checkin');$('#ciRes').hidden=true;$('#p-today').scrollIntoView({block:'nearest'})}
+  else if(k==='helps'){$('#hForm').scrollIntoView({block:'center',behavior:smooth()});$('#hIn').focus({preventScroll:true})}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);else if(e.target.closest('[data-back]'))setPanel('triage')});
+$('#mood').oninput=e=>$('#moodV').textContent=e.target.value;
+$('#anx').oninput=e=>$('#anxV').textContent=e.target.value;
+$('#p-today').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('#ciBtn');b.disabled=true;b.textContent='Saving…';
+  const en=document.querySelector('input[name=en]:checked'),sl=$('#sleep').value;
+  const it={id:nid(),t:Date.now(),day:today(),mood:+$('#mood').value,anx:+$('#anx').value,energy:en?+en.value:null,sleep:sl===''?null:Math.max(0,Math.min(16,+sl)),note:$('#note').value.trim()};
+  await put('checkins',it);
+  b.disabled=false;b.textContent='Log check-in';$('#note').value='';
+  if(it.energy!=null){smE=it.energy;const r=document.querySelector(`input[name=se][value="${smE}"]`);if(r)r.checked=true}
+  respond(it);renderAll();
+});
+$('#smE').addEventListener('change',e=>{smE=+e.target.value;renderToday()});
+$('#sugs').addEventListener('click',async e=>{const b=e.target.closest('[data-s]');if(!b)return;b.disabled=true;await put('smalls',{id:nid(),t:Date.now(),day:today(),text:b.dataset.s,done:false});renderToday()});
+$('#todayList').addEventListener('change',async e=>{const id=e.target.dataset.id,x=S.smalls.find(s=>s.id===id);if(!x)return;await put('smalls',{...x,done:e.target.checked});renderToday();renderTrack()});
+$('#todayList').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;await del('smalls',b.dataset.del);renderToday()});
+$('#smForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('#smIn').value.trim();if(!v)return;$('#smIn').value='';await put('smalls',{id:nid(),t:Date.now(),day:today(),text:v.slice(0,200),done:false});renderToday()});
+
+/* ---------- steady: breathing ---------- */
+const PATS={
+  sigh:{n:'Cyclic sigh',ph:[['Breathe in through your nose',2,.85],['One more short sip in',1,1.1],['Long, slow breath out',6,0]]},
+  box:{n:'Box breathing',ph:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,0],['Hold',4,0]]},
+  slow:{n:'Long exhale',ph:[['Breathe in',4,1],['Breathe out, slowly',6,0]]}};
+let run=null;
+const water=$('#water'),barI=$('#bar i');
+const setLevel=l=>water.setAttribute('transform',`translate(0 ${(18-l*36).toFixed(2)})`);
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+pad(s%60)};
+function startBreath(){
+  const p=PATS[(document.querySelector('input[name=pat]:checked')||{}).value||'sigh'];
+  const mins=+((document.querySelector('input[name=len]:checked')||{}).value||3);
+  const now=performance.now();
+  run={p,start:now,end:now+mins*60000,i:0,ps:now,from:.5,txt:''};
+  $('#go').textContent='Stop';$('#stStop').hidden=false;$('#ovS').textContent=p.n;seaOn();
+  const st=$('#stage').getBoundingClientRect();if(st.top<60||st.bottom>innerHeight)$('#stage').scrollIntoView({block:'start',behavior:smooth()});
+  requestAnimationFrame(frame);
+}
+function stopBreath(done){
+  run=null;$('#go').textContent='Start';$('#stStop').hidden=true;barI.style.width='0';setLevel(.5);seaOff();
+  if(done){$('#ovS').textContent='Done';$('#ovB').textContent='Notice what changed.';$('#ovSub').textContent='Even slightly. If nothing has shifted, try cold water: it works on a different system.'}
+  else renderStage();
+}
+function frame(now){
+  if(!run)return;
+  let ph=run.p.ph[run.i],el=(now-run.ps)/1000;
+  while(el>=ph[1]){
+    run.from=ph[2];run.ps+=ph[1]*1000;run.i=(run.i+1)%run.p.ph.length;
+    if(run.i===0&&now>=run.end){stopBreath(true);return}
+    ph=run.p.ph[run.i];el=(now-run.ps)/1000;
+  }
+  const k=el/ph[1],e=k<.5?2*k*k:1-((2-2*k)**2)/2;
+  setLevel(run.from+(ph[2]-run.from)*e);
+  if(run.sp!==run.ps){run.sp=run.ps;seaTo(ph[2],Math.max(.05,ph[1]-el))}
+  if(run.txt!==ph[0]){run.txt=ph[0];$('#ovB').textContent=ph[0]}
+  $('#ovSub').textContent=`${Math.ceil(ph[1]-el)}  ·  ${mmss(run.end-now)} left`;
+  barI.style.width=Math.min(100,(now-run.start)/(run.end-run.start)*100)+'%';
+  requestAnimationFrame(frame);
+}
+$('#go').onclick=()=>run?stopBreath():startBreath();
+$('#stStop').onclick=()=>stopBreath();
+function patNow(){const p=PATS[pref.pat]||PATS.sigh;$('#patNow').textContent=`${p.n}, ${pref.len} min. The water rises as you breathe in and falls as you breathe out.`}
+$('#p-steady').addEventListener('change',e=>{
+  if(e.target.name==='pat'||e.target.name==='len'){pref[e.target.name]=e.target.value;savePref();patNow();if(run){stopBreath();startBreath()}}
+  if(e.target.id==='sea'){pref.sea=e.target.checked;savePref();if(pref.sea&&run){seaOn();run.sp=null}else if(!pref.sea)seaOff()}
+});
+
+/* sea sound: filtered noise that swells as the water rises */
+const SEA={ac:null,on:false,sus:null};
+function seaInit(){
+  if(SEA.ac)return true;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  try{
+    const ac=new AC(),sr=ac.sampleRate,nb=ac.createBuffer(2,Math.floor(sr*4.37),sr),na=Math.sqrt(sr/48000);
+    for(let c=0;c<2;c++){const d=nb.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*na}
+    const node=(t,f,q)=>{const n=ac.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;return n};
+    const gain=v=>{const n=ac.createGain();n.gain.value=v;return n};
+    const src=()=>{const s=ac.createBufferSource();s.buffer=nb;s.loop=true;s.start(0,Math.random()*4);return s};
+    const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=12;comp.ratio.value=3;
+    const out=gain(0);comp.connect(out);out.connect(ac.destination);
+    src().connect(node('lowpass',420,.5)).connect(gain(.18)).connect(comp);
+    const swF=node('lowpass',400,.6),swG=gain(.05);src().connect(swF).connect(swG).connect(comp);
+    Object.assign(SEA,{ac,out,swF,swG});return true;
+  }catch(e){console.warn(e);return false}
+}
+function seaRamp(p,v,dur){const t=SEA.ac.currentTime;p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.linearRampToValueAtTime(v,t+dur)}
+function seaOn(){
+  if(!pref.sea||!run||!seaInit())return;
+  const r=SEA.ac.resume();if(r&&r.catch)r.catch(()=>{});
+  clearTimeout(SEA.sus);SEA.on=true;seaRamp(SEA.out.gain,.9,1.5);
+}
+function seaOff(){
+  if(!SEA.on)return;SEA.on=false;seaRamp(SEA.out.gain,0,1.5);
+  clearTimeout(SEA.sus);SEA.sus=setTimeout(()=>{if(!SEA.on)SEA.ac.suspend().catch(()=>{})},1800);
+}
+function seaTo(l,dur){if(!SEA.on)return;seaRamp(SEA.swG.gain,.03+l*.3,dur);seaRamp(SEA.swF.frequency,280+l*1200,dur)}
+const waves=(y,a)=>{let d=`M-60 ${y}q15 ${-a} 30 0`;for(let i=0;i<24;i++)d+=' t30 0';return d};
+$('#w1').setAttribute('d',waves(258,3));$('#w2').setAttribute('d',waves(312,4));$('#w3').setAttribute('d',waves(366,5));
+
+/* grounding */
+const G=[[5,'things you can see','Small details count: a crack in the paint, a cable, where the light lands.'],[4,'things you can feel','Your feet on the floor, the weight of your clothes, the air on your skin.'],[3,'things you can hear','Near and far. A fridge, traffic, your own breath.'],[2,'things you can smell','If nothing, move: your sleeve, a mug, an open window.'],[1,'thing you can taste','Or take one slow sip of water.']];
+let gi=0;
+function renderG(){
+  if(gi>=G.length){$('#gN').textContent='✓';$('#gT').textContent='You’re back in the room.';$('#gH').textContent='That’s the whole point: your attention is here, not in the forecast. Run it again if the noise comes back.';$('#gNext').textContent='Start again';$('#gIn').hidden=true;return}
+  const g=G[gi];$('#gN').textContent=g[0];$('#gT').textContent=g[1];$('#gH').textContent=g[2];$('#gNext').textContent=gi===G.length-1?'Finish':'Next';$('#gIn').hidden=false;$('#gIn').value='';
+  $('#gBack').disabled=gi===0;
+}
+$('#gNext').onclick=()=>{gi=gi>=G.length?0:gi+1;renderG()};
+$('#gBack').onclick=()=>{if(gi>0){gi=Math.min(gi,G.length)-1;renderG()}};
+
+/* helps */
+function renderHelps(){
+  $('#helps').innerHTML=S.helps.length?[...S.helps].sort((a,b)=>a.t-b.t).map(h=>`<li><span style="flex:1;padding:12px 0">${esc(h.text)}</span><button class="x" type="button" data-del="${esc(h.id)}" aria-label="Remove">✕</button></li>`).join(''):'<li class="empty">Nothing here yet. Next time something takes the edge off, even a little, write it down.</li>';
+}
+$('#hForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('#hIn').value.trim();if(!v)return;$('#hIn').value='';await put('helps',{id:nid(),t:Date.now(),text:v.slice(0,200)});renderHelps()});
+$('#helps').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;await del('helps',b.dataset.del);renderHelps()});
+
+/* ---------- talk ---------- */
+let busy=false,ctrl=null;
+const say=$('#say');
+const toBottom=()=>{if(document.body.dataset.v==='talk'&&S.chat.length)requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))};
+function renderTalk(){
+  const box=$('#msgs');box.textContent='';
+  for(const m of S.chat){const d=document.createElement('div');d.className='m '+(m.r==='user'?'u':'a');d.textContent=m.c;box.append(d)}
+  $('#starters').hidden=S.chat.length>0;
+  const last=S.chat[S.chat.length-1];
+  $('#retry').hidden=busy||!(last&&last.r==='user');
+  if(CRISIS.test(S.chat.filter(m=>m.r==='user').slice(-8).map(m=>m.c).join(' \n ')))$('#safety').hidden=false;
+}
+function preamble(){
+  const md=pref.mode==='think'
+    ?'HELP ME THINK. Help them untangle it. Gently test anxious predictions and harsh self-judgements, ask about possible thinking traps rather than labelling them, and when it fits, end with one small concrete next step.'
+    :'JUST LISTEN. Reflect back what you hear and ask gentle questions. No advice, techniques or reframes unless they ask for them.';
+  const cs=[...S.checkins].sort((a,b)=>b.t-a.t).slice(0,10).map(c=>`- ${when(c.t)}: mood ${c.mood}/10, anxiety ${c.anx}/10${c.energy!=null?', energy '+ENERGY[c.energy].toLowerCase():''}${c.sleep!=null?', slept '+c.sleep+'h':''}${c.note?'. Note: "'+c.note.slice(0,240)+'"':''}`).join('\n')||'- No check-ins yet.';
+  const helps=S.helps.map(h=>h.text).join('; ')||'none written yet';
+  const done=S.smalls.filter(s=>s.day===today()&&s.done).map(s=>s.text).join('; ')||'nothing logged yet';
+  const plan=S.profile.plan||{};
+  const pl=[['reason','Reasons to keep going'],['people','People they can ask for help'],['alone','Things they can do on their own']].filter(([k])=>plan[k]).map(([k,l])=>`${l}: ${String(plan[k]).slice(0,300)}`).join('\n');
+  return `You are Ballast, a companion inside a private app used by one person who lives with moderate-to-severe anxiety and moderate depression. You are an AI (Claude), not a therapist, and you never pretend otherwise.
+
+How to talk
+- Plain, warm and direct, like a level-headed friend who knows some psychology. Usually 2 to 5 short sentences.
+- Plain text only: no markdown, headings or bullet lists unless they ask.
+- At most one question per reply.
+- No platitudes or cheerleading ("you've got this", "stay positive", "everything happens for a reason"). Validate specifically: name what is actually hard about what they said.
+- Be honest. If a common tip is unlikely to help in their situation, say so and offer something better.
+- Don't diagnose. Don't advise on medication beyond suggesting they raise it with their prescriber.
+- If they've been struggling for a while, it's fine to ask once, lightly, whether they have support from a therapist or doctor. Don't nag.
+
+Mode for this reply: ${md}
+
+Useful defaults
+- Acute anxiety or panic (racing heart, can't breathe, spiralling): body first, thinking later. Keep the reply very short and point them to the "I'm anxious or panicking" button on the Now tab, which starts a breathing guide straight away: cyclic sighing (two breaths in through the nose, one long breath out) or cold water on the face for 30 seconds (under More ways to settle on the same tab).
+- Low mood, no energy: action before motivation. Suggest one tiny thing (water, open a window, wash face, step outside, message one person) rather than insight. The "One small thing" list on the Now tab holds these.
+- Looping worry, especially at night: suggest Worry parking on the Journal tab, coming back to it at their worry time.
+- A harsh or catastrophic thought they keep believing: the "Check a thought" record on the Journal tab can help.
+- Trying to settle: the breathing guide can play the sound of waves in time with the breath.
+
+Safety (overrides everything above)
+If they mention suicidal thoughts, wanting to die or disappear, self-harm, or being in danger: respond calmly and directly. Ask whether they are safe right now. Encourage them to reach a person now: 988 in the US and Canada (call or text), Samaritans 116 123 in the UK and Ireland, Tele-MANAS 14416 in India, Lifeline 13 11 14 in Australia, findahelpline.com elsewhere, or their local emergency number if they are in immediate danger. Mention the red Help now button, which holds these numbers and their own safety plan. Stay with them; don't lecture and don't end the conversation.
+
+What they've logged recently (their own words; scales 0 to 10)
+${cs}
+Things they've written that help them: ${helps}
+Small things done today: ${done}
+${pl?'From their safety plan:\n'+pl+'\n':''}Current local time: ${when(Date.now())}
+
+Use this context when it's relevant; don't recite it back.`;
+}
+function buildMsgs(){
+  const m=S.chat.slice(-24).map(x=>({role:x.r,content:x.c}));
+  while(m.length&&m[0].role!=='user')m.shift();
+  const out=[];for(const x of m){const l=out[out.length-1];if(l&&l.role===x.role)l.content+='\n\n'+x.content;else out.push({...x})}
+  if(out.length)out[0].content=preamble()+'\n\n--- Their message ---\n'+out[0].content;
+  return out;
+}
+function errMsg(e){
+  const c=e&&e.code;
+  if(c==='not_granted')return'Claude access wasn’t allowed for this page, so Talk can’t reply. Everything else still works.';
+  if(c==='rate_limited')return'That’s a lot of messages in a short time. Give it a minute, then press Try again.';
+  return'Couldn’t get a reply just now. Your message is saved; press Try again.';
+}
+function talkNote(t){const n=$('#tkErr');n.textContent=t||'';n.hidden=!t}
+async function send(text){
+  text=(text||'').trim();if(!text||busy)return;
+  if(CRISIS.test(text))$('#safety').hidden=false;
+  say.value='';say.style.height='';saveDraft();
+  await ready;
+  S.chat.push({r:'user',c:text.slice(0,4000),t:Date.now()});
+  renderTalk();toBottom();
+  await reply();
+}
+async function reply(){
+  if(busy)return;talkNote('');
+  busy=true;$('#sendB').disabled=true;$('#retry').hidden=true;
+  const el=document.createElement('div');el.className='m a';el.textContent='…';$('#msgs').append(el);toBottom();
+  const s=await getSample();
+  if(!s){el.remove();busy=false;$('#sendB').disabled=false;talkNote('Talk needs to run inside Claude. Open Ballast from claude.ai to use it; everything else here still works.');renderTalk();saveDoc('chat');return}
+  ctrl=new AbortController();
+  try{
+    const r=await s(buildMsgs(),{cache:false,signal:ctrl.signal,onText:({text})=>{el.textContent=text;toBottom()}});
+    const t=String(r&&r.text||'').trim();
+    if(t){S.chat.push({r:'assistant',c:t,t:Date.now()});if(S.chat.length>80)S.chat=S.chat.slice(-80)}
+    else talkNote(errMsg({}));
+  }catch(e){console.warn(e);talkNote(errMsg(e))}
+  busy=false;$('#sendB').disabled=false;renderTalk();toBottom();saveDoc('chat');
+}
+$('#composer').addEventListener('submit',e=>{e.preventDefault();send(say.value)});
+say.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send(say.value)}});
+say.addEventListener('input',()=>{say.style.height='auto';say.style.height=Math.min(200,say.scrollHeight)+'px';saveDraft()});
+$('#starters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)send(b.textContent)});
+$('#retry').onclick=()=>reply();
+$('#modeSeg').addEventListener('change',e=>{pref.mode=e.target.value;savePref()});
+$('#newChat').onclick=async e=>{
+  const b=e.currentTarget;if(busy)return;
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Clear it?';setTimeout(()=>{delete b.dataset.sure;b.textContent='New conversation'},3000);return}
+  delete b.dataset.sure;b.textContent='New conversation';
+  await ready;S.chat=[];$('#safety').hidden=true;talkNote('');renderTalk();saveDoc('chat');
+};
+/* dictation */
+let dict=null,listening=false,dBase='';
+if(window.claude&&window.claude.use)window.claude.use('dictation').then(d=>{
+  if(!d)return;dict=d;$('#mic').hidden=false;
+  d.onPartial(({text})=>{say.value=dBase+(dBase&&text?' ':'')+text});
+  d.onFinal(({text})=>{dBase=(dBase?dBase+' ':'')+text;say.value=dBase;saveDraft()});
+  d.onState(({state})=>{listening=state==='listening';$('#mic').classList.toggle('on',listening);$('#mic').setAttribute('aria-label',listening?'Stop listening':'Speak instead of typing')});
+}).catch(()=>{});
+$('#mic').onclick=()=>{
+  if(!dict)return;
+  if(listening){dict.stop().catch(()=>{});return}
+  dBase=say.value.trim();
+  dict.start().catch(e=>{if(e&&e.code==='not_granted')$('#mic').hidden=true});
+};
+
+/* ---------- thoughts ---------- */
+const TRF=['sit','th','b1','feel','for','ag','bal','b2'];
+const readTR=()=>{const o={};TRF.forEach(k=>o[k]=$('#tr-'+k).value);o.traps=$$('#traps input:checked').map(i=>i.value);return o};
+const updB=()=>{$('#b1V').textContent=$('#tr-b1').value+'%';$('#b2V').textContent=$('#tr-b2').value+'%'};
+function fillTR(o){o=o||{};TRF.forEach(k=>{$('#tr-'+k).value=o[k]!=null?o[k]:(k==='b1'?70:k==='b2'?50:'')});$$('#traps input').forEach(i=>i.checked=!!(o.traps&&o.traps.includes(i.value)));updB()}
+function saveDraft(){try{localStorage.setItem(LSD,JSON.stringify({say:say.value,tr:readTR()}))}catch(e){}}
+$('#tr').addEventListener('input',()=>{updB();saveDraft()});
+$('#tr').addEventListener('change',saveDraft);
+function trMsg(t){const n=$('#trMsg');n.textContent=t||'';n.hidden=!t}
+$('#tr').addEventListener('submit',async e=>{
+  e.preventDefault();const r=readTR();
+  if(!r.th.trim()){trMsg('Write the thought itself first.');$('#tr-th').focus();return}
+  trMsg('');
+  const it={id:nid(),t:Date.now(),sit:r.sit.trim(),th:r.th.trim(),b1:+r.b1,feel:r.feel.trim(),traps:r.traps,for:r.for.trim(),ag:r.ag.trim(),bal:r.bal.trim(),b2:+r.b2};
+  await put('thoughts',it);fillTR();$('#aiBox').hidden=true;saveDraft();renderThoughts();
+  $('#trList').scrollIntoView({block:'start'});
+});
+$('#trClear').onclick=()=>{fillTR();$('#aiBox').hidden=true;trMsg('');saveDraft()};
+$('#aiBtn').onclick=async()=>{
+  const r=readTR();if(!r.th.trim()){trMsg('Write the thought itself first.');return}
+  trMsg('');const out=$('#aiOut');$('#aiBox').hidden=false;out.textContent='Thinking…';$('#aiUse').hidden=true;
+  const s=await getSample();
+  if(!s){out.textContent='This needs to run inside Claude. Open Ballast from claude.ai to use it.';return}
+  const prompt=`You're helping someone who lives with anxiety and depression fill in a CBT thought record. Give them a second angle on the thought below.
+
+Write 2 to 4 sentences of plain text, no markdown. First, one balanced alternative thought in the first person that they could genuinely believe: realistic and specific, not an affirmation and not forced positivity. Then, only if a thinking trap clearly applies, name it gently as a question. Don't dismiss the feeling, and don't lecture.
+
+Situation: ${r.sit||'(not given)'}
+Thought: ${r.th}
+How much they believe it: ${r.b1}%
+Feeling: ${r.feel||'(not given)'}
+Traps they noticed: ${r.traps.join(', ')||'none'}
+Evidence for: ${r.for||'(not given)'}
+Evidence against: ${r.ag||'(not given)'}`;
+  try{const res=await s(prompt,{cache:false,onText:({text})=>{out.textContent=text}});out.textContent=String(res&&res.text||'').trim()||'No answer came back. Try again in a moment.';$('#aiUse').hidden=false}
+  catch(e){out.textContent=errMsg(e).replace(' Your message is saved; press Try again.',' Try again in a moment.')}
+};
+$('#aiUse').onclick=()=>{$('#tr-bal').value=$('#aiOut').textContent;$('#tr-bal').focus();saveDraft()};
+function renderThoughts(){
+  const list=[...S.thoughts].sort((a,b)=>b.t-a.t);
+  $('#trList').innerHTML=list.length?list.map(x=>`<li><div><p class="meta">${esc(when(x.t))}${x.traps&&x.traps.length?' · '+esc(x.traps.join(', ')):''}</p><p class="bt">${esc(x.th)}</p>${x.bal?`<p style="margin:0">${esc(x.bal)}</p>`:''}<p class="meta">Belief ${x.b1}% → ${x.b2}%</p></div><button class="x" type="button" data-del="${esc(x.id)}" aria-label="Delete">✕</button></li>`).join(''):'<li class="empty">Saved thoughts land here, with how much you believed them before and after.</li>';
+  const wt=S.profile.worryTime||'18:00';$('#wt').value=wt;
+  const [h,m]=wt.split(':').map(Number),t=new Date();t.setHours(h,m,0,0);
+  const now=Date.now(),inWin=now>=t.getTime()&&now<t.getTime()+45*60000;
+  const ws=[...S.worries].sort((a,b)=>a.t-b.t);
+  const wn=$('#wNow');
+  if(ws.length&&inWin){wn.hidden=false;wn.textContent='It’s worry time. Give each one a few minutes, then decide: is there something to do, something to check, or can it go?'}else wn.hidden=true;
+  const tl=t.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+  $('#worries').innerHTML=ws.length?ws.map(w=>`<li><div><p class="bt" style="font-weight:500">${esc(w.text)}</p><p class="meta">Parked ${esc(ago(w.t))} · for ${esc(tl)}</p><div class="btns"><button class="ghost" type="button" data-check="${esc(w.id)}">Check this thought</button><button class="ghost" type="button" data-drop="${esc(w.id)}">Let it go</button></div></div></li>`).join(''):`<li class="empty">Nothing parked. When a worry loops, write it here and leave it until ${esc(tl)}.</li>`;
+}
+$('#trList').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Delete?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕'}},3000);return}
+  await del('thoughts',b.dataset.del);renderThoughts();
+});
+$('#wForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('#wIn').value.trim();if(!v)return;$('#wIn').value='';await put('worries',{id:nid(),t:Date.now(),text:v.slice(0,500)});renderThoughts()});
+$('#worries').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-check]'),d=e.target.closest('[data-drop]');
+  if(c){const w=S.worries.find(x=>x.id===c.dataset.check);if(!w)return;fillTR({th:w.text});saveDraft();await del('worries',w.id);renderThoughts();$('#tr').scrollIntoView({block:'start'});$('#tr-sit').focus()}
+  if(d){await del('worries',d.dataset.drop);renderThoughts()}
+});
+$('#wt').addEventListener('change',async e=>{if(!e.target.value)return;await ready;S.profile={...S.profile,worryTime:e.target.value};saveDoc('profile');renderThoughts()});
+
+/* ---------- track ---------- */
+function drawChart(){
+  const svg=$('#chart');if(!svg.clientWidth)return;
+  const W=svg.clientWidth,H=250,L=30,R=78,T=14,B=28,days=agg(30);
+  const x=i=>L+i*(W-L-R)/29,y=v=>T+(10-v)*(H-T-B)/10;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let s='';
+  for(const v of [0,5,10])s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)" stroke-width="1"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const lab=[[0,fromDk(days[0].day).toLocaleDateString(undefined,{day:'numeric',month:'short'}),'start'],[15,fromDk(days[15].day).toLocaleDateString(undefined,{day:'numeric',month:'short'}),'middle'],[29,'Today','end']];
+  for(const[i,t,a]of lab)s+=`<text x="${x(i)}" y="${H-6}" text-anchor="${a}">${esc(t)}</text>`;
+  const ser=[['mood','Mood','--mood'],['anx','Anxiety','--anx']],ends=[];
+  for(const[k,name,col]of ser){
+    const pts=days.map((d,i)=>d[k]!=null?[x(i),y(d[k])]:null).filter(Boolean);
+    if(!pts.length)continue;
+    if(pts.length>1)s+=`<path d="M${pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}" fill="none" style="stroke:var(${col})" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s+=pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" style="fill:var(${col})"/>`).join('');
+    const lp=pts[pts.length-1];ends.push({name,col,x:lp[0],y:lp[1]});
+  }
+  if(ends.length===2&&Math.abs(ends[0].y-ends[1].y)<18){const m=(ends[0].y+ends[1].y)/2,up=ends[0].y<=ends[1].y?0:1;ends[up].y=m-9;ends[1-up].y=m+9}
+  for(const e of ends)s+=`<text class="lbl" x="${(e.x+8).toFixed(1)}" y="${(e.y+5).toFixed(1)}" style="fill:var(${e.col})">${e.name}</text>`;
+  if(!ends.length)s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Your check-ins will draw here.</text>`;
+  svg.innerHTML=s;
+}
+const trendsOpen=()=>document.body.dataset.v==='now'&&$('#trends').open;
+const chartRO=new ResizeObserver(()=>{if(trendsOpen())drawChart()});chartRO.observe($('#chartBox'));
+$('#trends').addEventListener('toggle',()=>{if(trendsOpen())drawChart()});
+function renderTrack(){
+  const d14=agg(14),cur=d14.slice(7),prev=d14.slice(0,7),n14=d14.reduce((s,d)=>s+d.n,0);
+  const a1=avg(cur.map(d=>d.anx).filter(v=>v!=null)),a0=avg(prev.map(d=>d.anx).filter(v=>v!=null));
+  let head,sub='';
+  if(n14<3){head='Not enough check-ins yet to see a pattern.';sub='A few a week is plenty. Trends start to mean something after about two weeks.'}
+  else if(a1!=null&&a0!=null){const df=a1-a0;head=Math.abs(df)<.5?`Anxiety held steady this week, around ${f1(a1)}.`:`Anxiety averaged ${f1(a1)} this week, ${df<0?'down':'up'} from ${f1(a0)}.`;sub=df>=.5?'Worth asking what changed: sleep, a stressor, fewer small things? Not a verdict, just a lead.':''}
+  else{const all=avg(d14.map(d=>d.anx).filter(v=>v!=null));head=`Anxiety has averaged ${f1(all)} over the last two weeks.`}
+  $('#trkHead').textContent=head;$('#trkSub').textContent=sub;
+  const d30=agg(30),n30=d30.reduce((s,d)=>s+d.n,0),w30=d30.reduce((s,d)=>s+d.wins,0);
+  $('#trkFigs').innerHTML=[[n30,'check-ins, 30 days'],[f1(avg(d30.map(d=>d.mood).filter(v=>v!=null))),'average mood'],[f1(avg(d30.map(d=>d.anx).filter(v=>v!=null))),'average anxiety'],[w30,'small things done']].map(([v,l])=>`<div class="fig"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  const d60=agg(60),out=[];
+  const ws=d60.filter(d=>d.sleep!=null&&d.anx!=null),hi=ws.filter(d=>d.sleep>=7),lo=ws.filter(d=>d.sleep<7);
+  if(hi.length>=3&&lo.length>=3)out.push({t:'Sleep and anxiety',col:'--anx',rows:[[`7+ hours · ${hi.length} days`,avg(hi.map(d=>d.anx))],[`Under 7 · ${lo.length} days`,avg(lo.map(d=>d.anx))]],f:'Average anxiety on those days. Lower is calmer.'});
+  const md=d60.filter(d=>d.mood!=null),w=md.filter(d=>d.wins>0),nw=md.filter(d=>d.wins===0);
+  if(w.length>=3&&nw.length>=3)out.push({t:'Small things and mood',col:'--mood',rows:[[`Did one · ${w.length} days`,avg(w.map(d=>d.mood))],[`Didn't · ${nw.length} days`,avg(nw.map(d=>d.mood))]],f:'Average mood on those days. The arrow can point both ways: bad days also make small things harder.'});
+  $('#patterns').innerHTML=out.length?out.map(p=>`<div class="pt"><p class="bt">${esc(p.t)}</p>${p.rows.map(([l,v])=>`<div class="pr"><span>${esc(l)}</span><div class="tr"><i style="width:${Math.round(v*10)}%;background:var(${p.col})"></i></div><b>${f1(v)}</b></div>`).join('')}<p class="fine">${esc(p.f)}</p></div>`).join('')+'<p class="fine">Small samples. Treat these as hints, not proof.</p>'
+    :'<p class="lede">Once you have a couple of weeks of check-ins with sleep filled in, this shows things like how your anxiety looks after short nights, and whether days with a small win feel different.</p>';
+  const hs=[...S.checkins].sort((a,b)=>b.t-a.t).slice(0,40);
+  $('#hist').innerHTML=hs.length?hs.map(c=>`<li><div><p class="meta">${esc(when(c.t))}</p><p class="bt">Mood ${c.mood} · Anxiety ${c.anx}${c.energy!=null?' · '+ENERGY[c.energy]+' energy':''}${c.sleep!=null?' · '+c.sleep+'h sleep':''}</p>${c.note?`<p style="margin:0">${esc(c.note)}</p>`:''}</div><button class="x" type="button" data-del="${esc(c.id)}" aria-label="Delete">✕</button></li>`).join(''):'<li class="empty">No check-ins yet.</li>';
+  if(trendsOpen())drawChart();
+}
+$('#hist').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Delete?';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕'}},3000);return}
+  await del('checkins',b.dataset.del);renderAll();
+});
+$('#copyAll').onclick=async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(JSON.stringify({checkins:S.checkins,thoughts:S.thoughts,smalls:S.smalls,worries:S.worries,helps:S.helps,safetyPlan:S.profile.plan||{}},null,2));b.textContent='Copied'}
+  catch(err){b.textContent='Copying is blocked here'}
+  setTimeout(()=>b.textContent='Copy all my data',2500);
+};
+
+const backup=()=>({app:'ballast',v:1,exported:new Date().toString(),checkins:S.checkins,thoughts:S.thoughts,smalls:S.smalls,worries:S.worries,helps:S.helps,safetyPlan:S.profile.plan||{},worryTime:S.profile.worryTime||null});
+function bkMsg(t){const n=$('#bkMsg');n.textContent=t;n.hidden=!t}
+$('#dlAll').onclick=()=>{
+  const u=URL.createObjectURL(new Blob([JSON.stringify(backup(),null,2)],{type:'application/json'})),a=document.createElement('a');
+  a.href=u;a.download='ballast-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  bkMsg('Backup saved to your downloads. Keep it somewhere safe; it holds everything you’ve written here.');
+};
+const NUMS={checkins:[['t','mood','anx'],['energy','sleep']],thoughts:[['t','b1','b2'],[]],smalls:[['t'],[]],worries:[['t'],[]],helps:[['t'],[]]};
+function clean(l,x){
+  if(!x||typeof x!=='object'||typeof x.id!=='string')return null;
+  const o={},[req,opt]=NUMS[l];
+  for(const[k,v]of Object.entries(x)){
+    if(typeof v==='number'&&isFinite(v))o[k]=v;
+    else if(typeof v==='string'&&!req.includes(k)&&!opt.includes(k))o[k]=v.slice(0,4000);
+    else if(typeof v==='boolean'||v===null)o[k]=v;
+    else if(Array.isArray(v))o[k]=v.filter(s=>typeof s==='string').map(s=>s.slice(0,60)).slice(0,20);
+  }
+  return req.every(k=>typeof o[k]==='number')?o:null;
+}
+$('#restore').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  let d;try{d=JSON.parse(await f.text())}catch(err){bkMsg('That file isn’t a Ballast backup.');return}
+  if(!d||d.app!=='ballast'){bkMsg('That file isn’t a Ballast backup.');return}
+  await ready;let n=0;
+  for(const l of LISTS)for(const x of Array.isArray(d[l])?d[l]:[]){const it=clean(l,x);if(it&&!S[l].some(y=>y.id===it.id)){S[l].push(it);n++}}
+  const plan={...(S.profile.plan||{})};let pn=0;
+  if(d.safetyPlan&&typeof d.safetyPlan==='object')for(const[k]of PLAN){const v=d.safetyPlan[k];if(typeof v==='string'&&v.trim()&&!String(plan[k]||'').trim()){plan[k]=v.slice(0,2000);pn++}}
+  S.profile={...S.profile,plan};
+  if(typeof d.worryTime==='string'&&/^\d\d:\d\d$/.test(d.worryTime)&&!S.profile.worryTime)S.profile.worryTime=d.worryTime;
+  lsSave();renderAll();
+  bkMsg(n||pn?`Restored ${n} entr${n===1?'y':'ies'}${pn?` and ${pn} safety plan section${pn===1?'':'s'}`:''}. Anything already here was kept.`:'Everything in that backup is already here.');
+});
+
+/* ---------- help ---------- */
+const dlg=$('#help');
+const PLAN=[['reason','Reasons to keep going'],['people','People I can ask for help'],['alone','Things I can do on my own'],['distract','People and places that take my mind off it'],['pros','Professionals I can contact'],['safe','Making my surroundings safer'],['warn','Warning signs a bad stretch is starting']];
+const telify=s=>esc(s).replace(/\+?\d[\d ().-]{5,}\d/g,m=>m.replace(/\D/g,'').length<7?m:`<a href="tel:${m.replace(/[^\d+]/g,'')}">${m}</a>`);
+function planMode(edit){
+  const p=S.profile.plan||{},has=PLAN.some(([k])=>String(p[k]||'').trim());
+  edit=edit||!has;
+  $('#planView').innerHTML=PLAN.filter(([k])=>String(p[k]||'').trim()).map(([k,l])=>`<div><h3>${esc(l)}</h3><p>${telify(String(p[k]).trim())}</p></div>`).join('');
+  $('#planView').hidden=edit;$('#planBox').hidden=!edit;$('#planEdit').hidden=edit;$('#planDone').hidden=!edit||!has;
+  if(edit)$$('#plan textarea').forEach(t=>{if(document.activeElement!==t)t.value=p[t.dataset.k]||''});
+}
+function openHelp(){planMode(false);try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+$('#sos').onclick=openHelp;
+document.addEventListener('click',e=>{if(e.target.closest('[data-help]'))openHelp()});
+$('#helpX').onclick=()=>dlg.close();
+let planT=null;const planDirty=new Set();
+async function savePlan(){
+  clearTimeout(planT);if(!planDirty.size)return;await ready;
+  const p={...(S.profile.plan||{})};for(const k of planDirty){const t=$(`#plan textarea[data-k="${k}"]`);if(t)p[k]=t.value.slice(0,2000)}
+  planDirty.clear();S.profile={...S.profile,plan:p};saveDoc('profile');
+}
+$('#plan').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;planDirty.add(k);clearTimeout(planT);planT=setTimeout(savePlan,700);$('#planDone').hidden=false});
+$('#planEdit').onclick=()=>{planMode(true);$('#plan textarea').focus()};
+$('#planDone').onclick=async()=>{await savePlan();planMode(false)};
+dlg.addEventListener('close',()=>{savePlan()});
+
+/* ---------- boot ---------- */
+function renderAll(){renderStage();renderToday();renderHelps();renderTalk();renderThoughts();renderTrack()}
+function start(data){
+  let dr=data&&(data.say!=null||data.tr)?data:null;
+  if(!dr)try{dr=JSON.parse(localStorage.getItem(LSD)||'null')}catch(e){}
+  if(dr){if(dr.say)say.value=dr.say;if(dr.tr)fillTR(dr.tr)}
+  const set=(n,v)=>{const r=document.querySelector(`input[name=${n}][value="${v}"]`);if(r)r.checked=true};
+  set('md',pref.mode);set('pat',pref.pat);set('len',pref.len);
+  const c=lastCheck();if(c&&c.energy!=null){smE=c.energy;set('se',smE)}
+  $('#sea').checked=!!pref.sea;patNow();
+  renderG();show();renderAll();
+}
+if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>({say:say.value,tr:readTR()}));
+setInterval(()=>{if(!run)renderStage()},60000);
+window.claude&&window.claude.hot&&window.claude.hot.ready?window.claude.hot.ready(start):start(window.claude&&window.claude.hot&&window.claude.hot.data||{});
+}
+</script>
+</body>
+</html>
